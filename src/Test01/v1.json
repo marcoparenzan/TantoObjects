@@ -1,0 +1,120 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "TANTOAPI | v1",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "https://localhost:7276"
+        },
+        {
+            "url": "http://localhost:5275"
+        }
+    ],
+    "paths": {
+        "/api/person/{fullName}": {
+            "get": {
+                "tags": [
+                    "Person"
+                ],
+                "operationId": "GetPersonByFullName",
+                "parameters": [
+                    {
+                        "name": "fullName",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PersonDTO"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                }
+            }
+        },
+        "/api/person": {
+            "post": {
+                "tags": [
+                    "Person"
+                ],
+                "operationId": "CreatePerson",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PersonCreateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PersonDTO"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "PersonCreateRequest": {
+                "required": [
+                    "firstName",
+                    "lastName"
+                ],
+                "type": "object",
+                "properties": {
+                    "firstName": {
+                        "type": "string"
+                    },
+                    "lastName": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PersonDTO": {
+                "required": [
+                    "personId",
+                    "fullName"
+                ],
+                "type": "object",
+                "properties": {
+                    "personId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "fullName": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Person"
+        }
+    ]
+}

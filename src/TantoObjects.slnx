@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="TANTOAPI/TANTOAPI.csproj" Id="7f859454-41c8-4833-9046-90bbe5887497" />
+  <Project Path="TANTODDD/TANTODDD.csproj" Id="d59bce34-e5e2-4964-97e9-f17f5b67a09e" />
+  <Project Path="TANTODTO/TANTODTO.csproj" Id="50e22fcf-4dae-4f51-abfd-cdb58f374e34" />
+  <Project Path="TANTOGen/TANTOGen.csproj" />
+  <Project Path="TANTOLib/TANTOLib.csproj" Id="55beed03-13ac-4b1f-81d1-3eca1b2fa895" />
+  <Project Path="Test01/Test01.csproj" />
+</Solution>
